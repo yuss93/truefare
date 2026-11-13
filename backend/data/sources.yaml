@@ -1,0 +1,14 @@
+# Public sources TrueFare answers from. Add more here, then rerun scripts/ingest.py.
+# Ideas to add: NYC DCWP delivery worker minimum pay, ACCESS NYC benefits pages, NY State unemployment for app drivers, VITA free tax help.
+- title: IRS Gig Economy Tax Center
+  url: https://www.irs.gov/businesses/gig-economy-tax-center
+- title: IRS Self-Employment Tax
+  url: https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes
+- title: IRS Estimated Taxes
+  url: https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes
+- title: IRS Standard Mileage Rates
+  url: https://www.irs.gov/tax-professionals/standard-mileage-rates
+- title: NYC TLC Driver Pay Rates
+  url: https://www.nyc.gov/site/tlc/about/driver-pay-rates.page
+- title: NYC TLC Driver Pay for Drivers (FAQ)
+  url: https://www.nyc.gov/site/tlc/about/driver-pay-drivers.page

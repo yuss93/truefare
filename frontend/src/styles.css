@@ -1,0 +1,33 @@
+:root { --bg: #f6f7f9; --card: #fff; --ink: #14171f; --muted: #5d6475; --accent: #0f62fe; --warn: #da1e28; --ok: #198038; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.muted { color: var(--muted); margin: 0; }
+.notice { font-size: 0.85rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 10px; }
+.card { background: var(--card); border-radius: 12px; padding: 20px; margin-top: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 4px; }
+input { font: inherit; padding: 9px 10px; border: 1px solid #cfd3dc; border-radius: 8px; color: var(--ink); }
+button { font: inherit; border: 0; border-radius: 8px; padding: 10px 16px; background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; }
+.grid button { align-self: end; }
+.lang { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 16px; }
+.stat { background: var(--bg); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; }
+.stat span { font-size: 0.8rem; color: var(--muted); }
+.stat strong { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.stat.big { background: #e8f0ff; } .stat.big strong { color: var(--accent); font-size: 1.6rem; }
+.stat.warn strong { color: var(--warn); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip { background: var(--bg); color: var(--ink); padding: 6px 12px; font-size: 0.85rem; border-radius: 999px; }
+.chat { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.msg { padding: 10px 14px; border-radius: 10px; max-width: 90%; white-space: pre-wrap; }
+.msg p { margin: 0; }
+.msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+.msg.bot { align-self: flex-start; background: var(--bg); }
+.sources { margin: 8px 0 0; padding-left: 20px; font-size: 0.8rem; }
+.ask { display: flex; gap: 8px; } .ask input { flex: 1; }
+.error { color: var(--warn); }

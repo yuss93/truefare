@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+python-dotenv
+scikit-learn
+ibm-watsonx-ai
+requests
+beautifulsoup4
+pyyaml
+pytest
+httpx
