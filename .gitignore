@@ -5,3 +5,5 @@ __pycache__/
 node_modules/
 dist/
 backend/data/chunks.jsonl
+.DS_Store
+.DS_Store
