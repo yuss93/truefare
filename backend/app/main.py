@@ -33,6 +33,7 @@ class AskInput(BaseModel):
 class AskResult(BaseModel):
     answer: str
     sources: list[Source]
+    model: Optional[str] = None  # which model answered (Granite or fallback)
 
 
 @app.get("/api/health")
@@ -63,4 +64,4 @@ def ask(body: AskInput):
     except RuntimeError as e:
         raise HTTPException(503, str(e))
     sources = [Source(label=c.title, url=c.url) for c, _ in hits]
-    return AskResult(answer=answer, sources=sources)
+    return AskResult(answer=answer, sources=sources, model=getattr(llm(), "last_model", None))

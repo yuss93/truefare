@@ -10,7 +10,11 @@ WATSONX_URL = os.getenv("WATSONX_URL", "https://us-south.ml.cloud.ibm.com")
 WATSONX_API_KEY = os.getenv("WATSONX_API_KEY", "")
 WATSONX_PROJECT_ID = os.getenv("WATSONX_PROJECT_ID", "")
 # Check the models available in your watsonx project; Granite IDs change over time.
-GRANITE_MODEL_ID = os.getenv("GRANITE_MODEL_ID", "ibm/granite-3-3-8b-instruct")
+GRANITE_MODEL_ID = os.getenv("GRANITE_MODEL_ID", "ibm/granite-4-h-small")
+# Used only if Granite stays rate-limited (429) after all retries. Set to empty to disable.
+FALLBACK_MODEL_ID = os.getenv("FALLBACK_MODEL_ID", "meta-llama/llama-3-3-70b-instruct")
+MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "3"))
+RETRY_BASE_DELAY = float(os.getenv("LLM_RETRY_BASE_DELAY", "2"))
 
 # Dev-only switch so the UI can be built before watsonx keys are set up.
 USE_MOCK_LLM = os.getenv("USE_MOCK_LLM", "0") == "1"
