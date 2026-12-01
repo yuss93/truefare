@@ -26,7 +26,7 @@ def llm():
 
 class AskInput(BaseModel):
     question: str = Field(min_length=2, max_length=500)
-    lang: Literal["en", "es"] = "en"
+    lang: Literal["en", "es", "bn"] = "en"
     week: Optional[WeekResult] = None
 
 

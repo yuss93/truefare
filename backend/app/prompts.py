@@ -10,7 +10,7 @@ Rules:
 
 TRANSLATE_PROMPT = "Translate this question to English for a search engine. Reply with only the translation."
 
-LANGUAGES = {"en": "English", "es": "Spanish"}
+LANGUAGES = {"en": "English", "es": "Spanish", "bn": "Bengali"}
 
 
 def build_user_message(question: str, sources: list[tuple], week_summary: str | None) -> str:
