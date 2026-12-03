@@ -1,9 +1,12 @@
+import csv
+import io
+import math
 import re
 from typing import Literal, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from . import config
 from .calculator import Source, WeekInput, WeekResult, compute_week
@@ -56,6 +59,106 @@ def health():
 @app.post("/api/week", response_model=WeekResult)
 def week(w: WeekInput):
     return compute_week(w)
+
+
+# ---------------------------------------------------------------------------
+# Required CSV columns for /api/week/csv
+# ---------------------------------------------------------------------------
+_CSV_REQUIRED = {"date", "earnings", "tips", "miles", "minutes"}
+_CSV_NUMERIC = {"earnings", "tips", "miles", "minutes"}
+
+
+def _parse_csv_totals(raw_bytes: bytes) -> dict[str, float]:
+    """Parse a CSV upload and return summed trip totals as a plain dict.
+
+    Keys: earnings, tips, miles, minutes.
+    Raises HTTPException(422) for any client-detectable problem.
+    """
+    try:
+        text = raw_bytes.decode("utf-8-sig")  # strip UTF-8 BOM if present
+    except UnicodeDecodeError as exc:
+        raise HTTPException(422, f"CSV is not valid UTF-8: {exc}")
+
+    reader = csv.DictReader(io.StringIO(text))
+    if reader.fieldnames is None:
+        raise HTTPException(422, "CSV file is empty.")
+
+    cols = {c.strip().lower() for c in reader.fieldnames}
+    missing = _CSV_REQUIRED - cols
+    if missing:
+        raise HTTPException(422, f"CSV is missing required column(s): {', '.join(sorted(missing))}.")
+
+    totals: dict[str, float] = {c: 0.0 for c in _CSV_NUMERIC}
+    rows_seen = 0
+
+    for lineno, row in enumerate(reader, start=2):
+        # Normalise column names (strip whitespace)
+        row = {k.strip().lower(): v.strip() for k, v in row.items()}
+        for col in _CSV_NUMERIC:
+            raw_val = row.get(col, "")
+            if raw_val == "":
+                raise HTTPException(422, f"Row {lineno}: column '{col}' is empty.")
+            try:
+                val = float(raw_val)
+            except ValueError:
+                raise HTTPException(422, f"Row {lineno}: column '{col}' value {raw_val!r} is not a number.")
+            if not math.isfinite(val):
+                raise HTTPException(422, f"Row {lineno}: column '{col}' must be a finite number.")
+            if val < 0:
+                raise HTTPException(422, f"Row {lineno}: column '{col}' must not be negative.")
+            totals[col] += val
+        rows_seen += 1
+
+    if rows_seen == 0:
+        raise HTTPException(422, "CSV contains no data rows.")
+
+    return totals
+
+
+def _validate_form_numbers(hours_online: float, gas_cost: float, other_expenses: float) -> None:
+    """Validate CSV-upload form fields against WeekInput's constraints.
+
+    Raises HTTPException(422) for any invalid value so the caller never
+    receives an unhandled Pydantic ValidationError.
+    """
+    if not math.isfinite(hours_online):
+        raise HTTPException(422, "hours_online must be a finite number.")
+    if hours_online <= 0:
+        raise HTTPException(422, "hours_online must be greater than zero.")
+    for name, val in (("gas_cost", gas_cost), ("other_expenses", other_expenses)):
+        if not math.isfinite(val):
+            raise HTTPException(422, f"{name} must be a finite number.")
+        if val < 0:
+            raise HTTPException(422, f"{name} must not be negative.")
+
+
+@app.post("/api/week/csv", response_model=WeekResult)
+async def week_csv(
+    file: UploadFile = File(...),
+    hours_online: float = Form(...),
+    gas_cost: float = Form(default=0),
+    other_expenses: float = Form(default=0),
+):
+    _validate_form_numbers(hours_online, gas_cost, other_expenses)
+    raw = await file.read()
+    totals = _parse_csv_totals(raw)
+    try:
+        week_input = WeekInput(
+            gross_earnings=totals["earnings"],
+            tips=totals["tips"],
+            hours_online=hours_online,
+            total_miles=totals["miles"],
+            passenger_miles=totals["miles"],
+            passenger_minutes=totals["minutes"],
+            gas_cost=gas_cost,
+            other_expenses=other_expenses,
+        )
+    except ValidationError as exc:
+        # Surface the first Pydantic constraint failure as a client error.
+        first = exc.errors()[0]
+        field = ".".join(str(loc) for loc in first["loc"])
+        raise HTTPException(422, f"Invalid value for {field}: {first['msg']}") from exc
+    return compute_week(week_input)
 
 
 def _dedup_sources(hits: list) -> list[Source]:
