@@ -63,5 +63,10 @@ def ask(body: AskInput):
         ])
     except RuntimeError as e:
         raise HTTPException(503, str(e))
-    sources = [Source(label=c.title, url=c.url) for c, _ in hits]
-    return AskResult(answer=answer, sources=sources, model=getattr(llm(), "last_model", None))
+    seen_urls: set[str] = set()
+    deduped_sources: list[Source] = []
+    for c, _ in hits:
+        if c.url not in seen_urls:
+            seen_urls.add(c.url)
+            deduped_sources.append(Source(label=c.title, url=c.url))
+    return AskResult(answer=answer, sources=deduped_sources, model=getattr(llm(), "last_model", None))

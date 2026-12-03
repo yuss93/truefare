@@ -14,10 +14,20 @@ LANGUAGES = {"en": "English", "es": "Spanish", "bn": "Bengali"}
 
 
 def build_user_message(question: str, sources: list[tuple], week_summary: str | None) -> str:
+    # Group chunks by URL, preserving order of first appearance (highest-scoring first).
+    grouped: list = []  # first Chunk seen for each unique URL
+    passages: dict[str, list[str]] = {}
+    for chunk, _score in sources:
+        if chunk.url not in passages:
+            passages[chunk.url] = []
+            grouped.append(chunk)
+        passages[chunk.url].append(chunk.text)
+
     parts = ["SOURCES:"]
-    for i, (chunk, _score) in enumerate(sources, 1):
-        parts.append(f"[{i}] {chunk.title} ({chunk.url})\n{chunk.text}")
-    if not sources:
+    for i, first_chunk in enumerate(grouped, 1):
+        combined = "\n".join(passages[first_chunk.url])
+        parts.append(f"[{i}] {first_chunk.title} ({first_chunk.url})\n{combined}")
+    if not grouped:
         parts.append("(no matching sources found)")
     if week_summary:
         parts.append(f"\nDRIVER'S WEEK (computed by TrueFare, exact):\n{week_summary}")
