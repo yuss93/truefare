@@ -38,7 +38,7 @@ These findings are documented for the backend owner. This handoff does not claim
 
 ## Remaining submission evidence
 
-- Add actual Bob prompt/result screenshots and confirm the task dates in BOB_LOG.md.
+- Bob prompt/result screenshots are now indexed in [the evidence folder](../bob-evidence/README.md) and linked from BOB_LOG.md. Session date: December 3, 2026, inferred from the Today history grouping; individual prompt times are not shown.
 - Confirm Jason's SkillsBuild certificate PDF is in the team's Drive folder.
 - Confirm BeMyApp registration and that Yusuf has Jason's registration email.
 
