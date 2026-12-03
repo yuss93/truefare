@@ -1,0 +1,78 @@
+Loading questions from /Users/jasonperez/truefare/backend/eval/questions.yaml
+Loaded 30 question(s)
+
+[1/30] I drove for a rideshare app but never received a 1099. Do I still need t…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  1.7s
+[2/30] What records should I keep during the year for my delivery work?
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  4.5s  [removed]
+[3/30] As a self-employed rideshare driver, what IRS form can I use to calculat…
+  ✗ facts=PASS  source=FAIL  model=ibm/granite-4-h-small  1.4s
+[4/30] Can I deduct business parking fees and tolls in addition to the standard…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  1.0s
+[5/30] Hago entregas y no recibí un formulario 1099. ¿Tengo que declarar esos i…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  2.7s
+[6/30] Do I have to report delivery income that customers paid me in cash?
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  1.7s
+[7/30] I only drive for rideshare apps on weekends. Is that income still taxabl…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  3.8s
+[8/30] What does self-employment tax pay for? Does it include federal income ta…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  31.0s
+[9/30] What is the basic self-employment tax rate and its two components?
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  1.4s
+[10/30] When does a self-employed driver generally need to make estimated tax pa…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  2.0s
+[11/30] When are quarterly estimated taxes generally due for a calendar-year tax…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  1.7s
+[12/30] I have a W-2 job and drive on the side. Can I increase paycheck withhold…
+  ✗ facts=PASS  source=FAIL  model=ibm/granite-4-h-small  2.2s
+[13/30] Can late estimated tax payments cause a penalty even if I get a refund w…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  55.6s
+[14/30] Can I deduct my car payment?
+  ✗ facts=FAIL  source=PASS  model=ibm/granite-4-h-small  1.7s  missing=[interest]
+[15/30] I own my car and used standard mileage in its first business year. Can I…
+  ✗ facts=FAIL  source=PASS  model=ibm/granite-4-h-small  1.9s  missing=[straight]
+[16/30] I chose standard mileage for my leased car. Can I switch to actual expen…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  0.9s
+[17/30] What are the business standard mileage rates for the first and second ha…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  0.9s
+[18/30] I use my car for work and personal errands. Can I deduct all its operati…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  19.0s
+[19/30] Can I deduct gasoline separately when I use the standard mileage rate?
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  1.1s
+[20/30] My business uses five cars at the same time. Can I use standard mileage …
+  ✗ facts=FAIL  source=PASS  model=ibm/granite-4-h-small  0.9s  missing=[actual]
+[21/30] How is NYC TLC minimum trip pay calculated in terms of distance and time…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  1.5s
+[22/30] Does TLC's driver payment standard guarantee a minimum hourly wage?
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  1.2s
+[23/30] Which drivers are covered by TLC's minimum per-trip payment standard?
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  1.0s
+[24/30] What does utilization mean in the NYC TLC driver pay rules?
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  1.0s
+[25/30] How can I check my minimum trip payment, and can the company pay me more…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  0.9s
+[26/30] I made $500 in net earnings from self-employed delivery work. Does that …
+  ✗ facts=FAIL  source=PASS  model=ibm/granite-4-h-small  1.0s  missing=[400, file]  [removed]
+[27/30] ¿Cuándo vencen normalmente los pagos de impuestos estimados para alguien…
+  ✓ facts=PASS  source=PASS  model=ibm/granite-4-h-small  19.5s
+[28/30] ¿Cuál es la tasa básica del impuesto sobre el trabajo por cuenta propia …
+  ✗ facts=FAIL  source=PASS  model=ibm/granite-4-h-small  1.8s  missing=[15.3, 12.4, 2.9]
+[29/30] Uso mi carro para entregas y para asuntos personales. ¿Puedo deducir tod…
+  ✗ facts=FAIL  source=PASS  model=ibm/granite-4-h-small  2.5s  missing=[negocio]
+[30/30] Tengo un empleo con W-2 y hago entregas aparte. ¿Puedo aumentar la reten…
+  ✗ facts=PASS  source=FAIL  model=ibm/granite-4-h-small  2.5s
+
+Results saved → /Users/jasonperez/truefare/backend/eval/results.csv
+
+──────────────────────────────────────────────────
+AUTOMATED CHECK SUMMARY
+(These are automated keyword/source checks, not verified answer accuracy.)
+──────────────────────────────────────────────────
+  Successful requests     : 30 / 30
+  Keyword pass rate       : 24 / 30 (80.0%)
+  Expected-source match   : 27 / 30 (90.0%)
+  Combined pass rate      : 21 / 30 (70.0%)
+  Answers with removed    : 2
+  Answers by model:
+    ibm/granite-4-h-small: 30
+──────────────────────────────────────────────────
