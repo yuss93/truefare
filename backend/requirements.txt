@@ -10,3 +10,4 @@ beautifulsoup4
 pyyaml
 pytest
 httpx
+python-multipart
