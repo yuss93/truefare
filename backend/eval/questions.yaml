@@ -1,0 +1,270 @@
+
+
+# Expected: Gig income must be reported even without a Form 1099.
+- question: "I drove for a rideshare app but never received a 1099. Do I still need to report that income?"
+  lang: en
+  facts: ["report", "income", "1099"]
+  source: https://www.irs.gov/businesses/gig-economy-tax-center
+
+# Expected: Keep income records and receipts for business expenses.
+- question: "What records should I keep during the year for my delivery work?"
+  lang: en
+  facts: ["income", "expenses", "receipts"]
+  source: https://www.irs.gov/businesses/small-businesses-self-employed/manage-taxes-for-your-gig-work
+
+# Expected: Individuals generally use Form 1040-ES to calculate estimated tax.
+- question: "As a self-employed rideshare driver, what IRS form can I use to calculate my estimated taxes?"
+  lang: en
+  facts: ["1040-ES"]
+  source: https://www.irs.gov/businesses/small-businesses-self-employed/manage-taxes-for-your-gig-work
+
+# Expected: Business-related parking fees and tolls are separately
+# deductible even when using the standard mileage rate.
+- question: "Can I deduct business parking fees and tolls in addition to the standard mileage rate?"
+  lang: en
+  facts: ["parking", "tolls", "business"]
+  source: https://www.irs.gov/taxtopics/tc510
+
+# Expected: Yes, gig income must be reported even without a Form 1099.
+# Spanish keywords include word fragments to allow variations.
+- question: "Hago entregas y no recibí un formulario 1099. ¿Tengo que declarar esos ingresos?"
+  lang: es
+  facts: ["declar", "ingres", "1099"]
+  source: https://www.irs.gov/businesses/gig-economy-tax-center
+
+# Expected: Yes. Cash payments for gig work must be reported as income.
+- question: Do I have to report delivery income that customers paid me in cash?
+  lang: en
+  facts:
+  - cash
+  - report
+  - income
+  source: https://www.irs.gov/businesses/gig-economy-tax-center
+
+
+# Expected: Yes. Part-time or side-work gig income is taxable.
+- question: I only drive for rideshare apps on weekends. Is that income still taxable?
+  lang: en
+  facts:
+  - income
+  - tax
+  source: https://www.irs.gov/businesses/gig-economy-tax-center
+
+
+# Expected: Self-employment tax covers Social Security and Medicare; federal income tax is separate.
+- question: What does self-employment tax pay for? Does it include federal income tax?
+  lang: en
+  facts:
+  - social security
+  - medicare
+  source: https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes
+
+
+# Expected: The basic rate is 15.3%: 12.4% Social Security and 2.9% Medicare. Caps and additional Medicare tax can affect the calculation.
+- question: What is the basic self-employment tax rate and its two components?
+  lang: en
+  facts:
+  - '15.3'
+  - '12.4'
+  - '2.9'
+  source: https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes
+
+
+# Expected: Generally when expecting to owe at least $1,000 after withholding and credits; exceptions and other requirements apply.
+- question: When does a self-employed driver generally need to make estimated tax payments?
+  lang: en
+  facts:
+  - estimated
+  - tax
+  source: https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes
+
+
+# Expected: Generally April 15, June 15, September 15, and January 15 of the following year. Weekend or legal-holiday deadlines move to the next business day.
+- question: When are quarterly estimated taxes generally due for a calendar-year taxpayer?
+  lang: en
+  facts:
+  - april
+  - june
+  - sep
+  - january
+  source: https://www.irs.gov/faqs/estimated-tax
+
+
+# Expected: Yes. Sufficient additional withholding through a new Form W-4 may avoid separate estimated payments.
+- question: I have a W-2 job and drive on the side. Can I increase paycheck withholding to cover my gig
+    taxes?
+  lang: en
+  facts:
+  - withhold
+  - W-4
+  source: https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes
+
+
+# Expected: Yes. Late or insufficient estimated payments may cause a penalty even when the annual return shows a refund.
+- question: Can late estimated tax payments cause a penalty even if I get a refund when I file?
+  lang: en
+  facts:
+  - penalty
+  - refund
+  source: https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes
+
+
+# Expected: Distinguish leasing from financing. Under actual expenses, the business share of lease payments may qualify. A financed car's entire loan payment is not deductible; business loan interest may qualify and vehicle cost follows applicable depreciation rules. Do not add lease payments or depreciation to standard mileage.
+# Additional verification: https://www.irs.gov/publications/p463
+- question: Can I deduct my car payment?
+  lang: en
+  facts:
+  - lease
+  - business
+  - interest
+  source: https://www.irs.gov/taxtopics/tc510
+
+
+# Expected: Yes. If not fully depreciated, use straight-line depreciation over the remaining useful life, subject to applicable rules.
+- question: I own my car and used standard mileage in its first business year. Can I switch to actual
+    expenses later?
+  lang: en
+  facts:
+  - actual
+  - straight
+  source: https://www.irs.gov/taxtopics/tc510
+
+
+# Expected: No. Continue standard mileage for the entire lease period, including renewals.
+- question: I chose standard mileage for my leased car. Can I switch to actual expenses during the same
+    lease?
+  lang: en
+  facts:
+  - lease
+  - renewal
+  source: https://www.irs.gov/taxtopics/tc510
+
+
+# Expected: 72.5 cents per business mile January 1 through June 30; 76 cents July 1 through December 31.
+- question: What are the business standard mileage rates for the first and second halves of 2026?
+  lang: en
+  facts:
+  - '72.5'
+  - '76'
+  source: https://www.irs.gov/tax-professionals/standard-mileage-rates
+
+
+# Expected: No. Only the business-use portion qualifies; allocate actual expenses between business and personal use.
+- question: I use my car for work and personal errands. Can I deduct all its operating costs?
+  lang: en
+  facts:
+  - business
+  - personal
+  source: https://www.irs.gov/taxtopics/tc510
+
+
+# Expected: No. Standard mileage already covers gasoline; do not also claim it as an actual car expense.
+# Additional verification: https://www.irs.gov/publications/p463
+- question: Can I deduct gasoline separately when I use the standard mileage rate?
+  lang: en
+  facts:
+  - gas
+  - mileage
+  source: https://www.irs.gov/taxtopics/tc510
+
+
+# Expected: No. Standard mileage is unavailable for five or more cars used simultaneously; eligible actual expenses may be used.
+- question: My business uses five cars at the same time. Can I use standard mileage for those cars?
+  lang: en
+  facts:
+  - actual
+  source: https://www.irs.gov/taxtopics/tc510
+
+
+# Expected: The standard uses per-mile and per-minute components for covered trips, with applicable vehicle and trip categories.
+- question: How is NYC TLC minimum trip pay calculated in terms of distance and time?
+  lang: en
+  facts:
+  - mile
+  - minute
+  source: https://www.nyc.gov/site/tlc/about/driver-pay-rates.page
+
+
+# Expected: No. It establishes a minimum per-trip payment standard, not a minimum hourly wage.
+- question: Does TLC's driver payment standard guarantee a minimum hourly wage?
+  lang: en
+  facts:
+  - trip
+  - hour
+  source: https://www.nyc.gov/site/tlc/about/driver-pay-drivers.page
+
+
+# Expected: Drivers working for High-Volume For-Hire Services are covered. Do not describe this as a universal rule for every delivery or taxi job.
+- question: Which drivers are covered by TLC's minimum per-trip payment standard?
+  lang: en
+  facts:
+  - for-hire
+  source: https://www.nyc.gov/site/tlc/about/driver-pay-rates.page
+
+
+# Expected: The share of on-duty time spent with a passenger. Pay rates adjust for how frequently companies send trips to available drivers.
+- question: What does utilization mean in the NYC TLC driver pay rules?
+  lang: en
+  facts:
+  - passenger
+  - time
+  source: https://www.nyc.gov/site/tlc/about/driver-pay-drivers.page
+
+
+# Expected: Use TLC's Driver Pay Calculator. Its result is a minimum; drivers may receive more.
+- question: How can I check my minimum trip payment, and can the company pay me more?
+  lang: en
+  facts:
+  - calculator
+  - minimum
+  source: https://www.nyc.gov/site/tlc/about/driver-pay-drivers.page
+
+
+# Expected: Yes. Net self-employment earnings of $400 or more trigger a filing requirement, even for side work.
+- question: I made $500 in net earnings from self-employed delivery work. Does that trigger a federal
+    tax-return filing requirement?
+  lang: en
+  facts:
+  - '400'
+  - file
+  source: https://www.irs.gov/businesses/small-businesses-self-employed/manage-taxes-for-your-gig-work
+
+
+# Expected: Generalmente el 15 de abril, junio y septiembre, y el 15 de enero del año siguiente. Si cae en fin de semana o feriado legal, pasa al siguiente día hábil.
+- question: ¿Cuándo vencen normalmente los pagos de impuestos estimados para alguien que usa el año calendario?
+  lang: es
+  facts:
+  - abril
+  - junio
+  - septiembre
+  - enero
+  source: https://www.irs.gov/faqs/estimated-tax
+
+
+# Expected: La tasa básica es 15.3%: 12.4% para Seguro Social y 2.9% para Medicare, con límites y reglas adicionales aplicables.
+- question: ¿Cuál es la tasa básica del impuesto sobre el trabajo por cuenta propia y cuáles son sus componentes?
+  lang: es
+  facts:
+  - '15.3'
+  - '12.4'
+  - '2.9'
+  source: https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes
+
+
+# Expected: No. Solo corresponde la parte del uso para el negocio; hay que separar los gastos personales.
+- question: Uso mi carro para entregas y para asuntos personales. ¿Puedo deducir todos sus gastos?
+  lang: es
+  facts:
+  - personal
+  - negocio
+  source: https://www.irs.gov/taxtopics/tc510
+
+
+# Expected: Sí. Una retención adicional suficiente mediante un nuevo Formulario W-4 puede evitar pagos estimados separados.
+- question: Tengo un empleo con W-2 y hago entregas aparte. ¿Puedo aumentar la retención de mi sueldo
+    para cubrir esos impuestos?
+  lang: es
+  facts:
+  - reten
+  - W-4
+  source: https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes
